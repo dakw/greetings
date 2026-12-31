@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>양 일곱 마리만 세면 2027년</title>
+<meta name="description" content="2026년 마지막 밤, 양을 세다 보면 새해가 떠요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="양 일곱 마리만 세면 2027년">
+<meta property="og:description" content="2026년 마지막 밤, 양을 세다 보면 새해가 떠요.">
+<meta name="theme-color" content="#141b4d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐑%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=IBM+Plex+Sans+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #141b4d;
+    --ink: #fff3dc;
+    --digit: #3443ad;
+    --hill: #0a0f33;
+    --back: #101640;
+    --stars: 1;
+    --hill-h: 35vh;
+    --sheep: clamp(66px, min(23vw, 14.5vh), 150px);
+    --display: "Gasoek One", "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @supports (height: 1svh) {
+    :root { --hill-h: 35svh; --sheep: clamp(66px, min(23vw, 14.5svh), 150px); }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--sky); }
+  body { font-family: var(--body); font-weight: 500; color: var(--ink); word-break: keep-all; }
+
+  .stage {
+    position: relative; height: 100vh; height: 100svh; overflow: hidden;
+    background: var(--sky); cursor: pointer; user-select: none; -webkit-user-select: none;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background-color .9s ease, color .5s ease;
+  }
+
+  .stars { position: absolute; inset: 0 0 30%; opacity: var(--stars); transition: opacity .9s; }
+  .stars i { position: absolute; border-radius: 50%; background: #fff3dc; animation: twinkle 3.4s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .25; } }
+
+  /* 문구 */
+  .copy {
+    position: absolute; z-index: 5; inset: 0 0 auto; text-align: center;
+    padding: calc(env(safe-area-inset-top) + clamp(18px, 5vh, 56px)) 20px 0;
+  }
+  .to { font-weight: 600; font-size: 1rem; margin-bottom: .5em; }
+  .to:empty, .from:empty { display: none; }
+  h1 {
+    font-family: var(--display); font-weight: 400; line-height: 1.2; text-wrap: balance;
+    font-size: clamp(1.6rem, min(8.2vw, 6.4vh), 3.9rem);
+  }
+  .line { margin: .55em auto 0; max-width: 30em; line-height: 1.55; white-space: pre-line; text-wrap: balance; font-size: clamp(1rem, min(4.3vw, 2.7vh), 1.35rem); }
+  .from { margin-top: .5em; font-weight: 600; }
+  .swap { animation: swap .45s cubic-bezier(.2, .9, .3, 1); }
+  @keyframes swap { from { opacity: 0; transform: translateY(14px); } }
+
+  /* 숫자: 6이 달처럼 지고 7이 해처럼 뜬다 */
+  .year {
+    --fs: min(50vw, 26vh);
+    position: absolute; z-index: 1; left: 50%; bottom: calc(var(--hill-h) * .88);
+    translate: calc(-50% + var(--px, 0px)) 0;
+    display: grid; grid-template-columns: auto auto; justify-items: center; column-gap: .03em;
+    font-family: var(--display); font-size: var(--fs); line-height: .86; color: var(--digit);
+    transition: color .9s ease;
+  }
+  .slot { position: relative; }
+  .slot span { display: block; transition: transform 1.1s cubic-bezier(.3, 1.25, .5, 1); }
+  .six { color: #ffe07a; transform: translateY(calc(var(--p, 0) * 17%)); }
+  .seven { position: absolute; inset: 0; transform: translateY(135%); }
+  .done .six { transform: translateY(135%); }
+  .done .seven { transform: none; }
+
+  /* 언덕 */
+  .back, .hill { position: absolute; left: 50%; translate: -50% 0; border-radius: 50%; transition: background-color .9s; }
+  .back { z-index: 0; width: 150vw; height: 80vh; left: 10%; top: calc(100% - var(--hill-h) * 1.32); background: var(--back); }
+  .hill { z-index: 2; width: max(210vw, 900px); height: 160vh; top: calc(100% - var(--hill-h)); background: var(--hill); }
+  .field { position: absolute; z-index: 3; inset: auto 0 0; height: var(--hill-h); max-width: 980px; margin: auto; }
+
+  .fence {
+    position: absolute; left: 46%; bottom: 43%; z-index: 55; width: calc(var(--sheep) * .72);
+    transform: translateX(-50%); transition: transform .6s cubic-bezier(.5, -.4, .8, .6), opacity .5s;
+  }
+  .done .fence { transform: translate(-50%, 60%) rotate(80deg); opacity: 0; }
+
+  .sheep { position: absolute; width: var(--sheep); margin-left: calc(var(--sheep) / -2); }
+  .sheep svg { display: block; width: 100%; overflow: visible; }
+  .sheep .hop { transform-origin: 50% 100%; }
+  .wool { fill: #fff6e6; }
+  .curl { fill: none; stroke: #e2cfae; stroke-width: 2.6; stroke-linecap: round; }
+  .red .wool { fill: #ff4b33; }
+  .red .curl { stroke: #bb2413; }
+  .skin { fill: #51406f; }
+  .fluff { transform-origin: 60px 80px; animation: breathe 2.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.025, .965); } }
+  .lid { transform-origin: 98px 41px; animation: blink 4.7s infinite; }
+  @keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
+
+  .puff { position: fixed; z-index: 9; border-radius: 50%; pointer-events: none; }
+
+  /* 버튼 */
+  .actions {
+    position: absolute; z-index: 6; inset: auto 0 0; display: flex; justify-content: center; gap: 10px;
+    padding: 0 16px calc(env(safe-area-inset-bottom) + clamp(12px, 2.4vh, 24px));
+  }
+  button {
+    font: 600 1rem/1 var(--body); min-height: 46px; padding: 0 20px; border-radius: 23px;
+    border: 2px solid #fff3dc; background: none; color: #fff3dc; cursor: pointer; white-space: nowrap;
+    transition: transform .15s;
+  }
+  button:active { transform: scale(.95); }
+  button:focus-visible { outline: 3px solid #ffe07a; outline-offset: 3px; }
+  .solid { background: #fff3dc; color: #14432e; }
+  [hidden] { display: none !important; }
+
+  @media (min-aspect-ratio: 1/1) {
+    .year { --fs: min(27vw, 45vh); grid-template-columns: repeat(4, auto); }
+  }
+  /* 가로로 눕힌 폰 */
+  @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+    .copy { padding-top: 12px; }
+    .to { margin: 0; font-size: .9rem; }
+    .year { --fs: min(27vw, 38vh); }
+    .sheep { --sheep: 60px; }
+    button { min-height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition-duration: .01s !important; }
+  }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <div class="copy">
+    <p class="to" id="to"></p>
+    <div id="live" aria-live="polite">
+      <h1 id="title">잠 안 오는 올해 마지막 밤</h1>
+      <p class="line" id="line">양을 일곱 마리만 세어볼까요?</p>
+    </div>
+    <p class="from" id="from" hidden></p>
+    <noscript><p class="line">2026년 고마웠어요. 2027년 새해 복 많이 받으세요!</p></noscript>
+  </div>
+
+  <div class="back" aria-hidden="true"></div>
+  <div class="year" id="year" aria-hidden="true">
+    <span>2</span><span>0</span><span>2</span>
+    <span class="slot"><span class="six">6</span><span class="seven">7</span></span>
+  </div>
+  <div class="hill" aria-hidden="true"></div>
+
+  <div class="field" id="field" aria-hidden="true">
+    <svg class="fence" viewBox="0 0 84 72">
+      <g fill="none" stroke-linecap="round">
+        <path d="M4 34 80 22M4 52 80 40" stroke="#d98b4e" stroke-width="7"/>
+        <path d="M14 16v50M42 11v50M70 7v50" stroke="#f2ad6b" stroke-width="9"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="actions">
+    <button id="count" type="button">톡, 양 넘기기</button>
+    <button id="share" type="button" class="solid" hidden>친구에게 보내기</button>
+    <button id="again" type="button" hidden>다시 세기</button>
+  </div>
+</main>
+
+<script>
+/* ───── 문구는 여기만 고치면 돼요 ───── */
+const INTRO = ['잠 안 오는 올해 마지막 밤', '양을 일곱 마리만 세어볼까요?'];
+const COUNTS = [
+  ['양 한 마리', '작심삼일로 끝난 계획은 보내주고'],
+  ['양 두 마리', '답장 못 해 미안했던 마음도 보내주고'],
+  ['양 세 마리', '괜히 곱씹던 밤들도 보내주고'],
+  ['양 네 마리', '크게 웃었던 날들은 챙기고'],
+  ['양 다섯 마리', '곁에 있어준 사람들도 챙기고'],
+  ['양 여섯 마리', '여기까지 잘 온 나도 꼭 챙기고'],
+];
+const FINALE = ['새해 복 많이 받으세요!', '2026년 한 해 고마웠어요.\n붉은 양의 해, 포근하게 시작해요.'];
+/* ─────────────────────────────── */
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const stage = $('stage'), field = $('field');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOTAL = COUNTS.length + 1;
+
+// 밤 → 새벽 → 아침: [하늘, 글자, 숫자, 앞 언덕, 뒤 언덕, 별]
+const SCENES = [
+  ['#141b4d', '#fff3dc', '#3443ad', '#0a0f33', '#101640', 1],
+  ['#1e2263', '#fff3dc', '#4450bd', '#0c1539', '#171b52', .9],
+  ['#372873', '#fff3dc', '#6350bd', '#0e1e3f', '#2b2061', .7],
+  ['#602e7c', '#fff3dc', '#9150b4', '#102a44', '#4c2567', .45],
+  ['#93336f', '#fff3dc', '#c5579a', '#123647', '#762a5d', .2],
+  ['#bb3a5c', '#fff3dc', '#e8708a', '#144248', '#99304f', 0],
+  ['#ff8a66', '#2b1236', '#ffb692', '#175043', '#e87256', 0],
+  ['#ffc4d0', '#3a0f1c', '#e92f1c', '#1b7a50', '#ff9fb3', 0],
+];
+// 넘어간 양이 서는 자리 [left %, bottom %]
+const LANDED = [[86, 66], [67, 65], [88, 47], [72, 45], [86, 28], [68, 27], [58, 40]];
+const PARADE = [[12, 50], [30, 65], [70, 65], [88, 50], [23, 31], [77, 31], [50, 40]];
+const START = [17, 45];
+
+const sheepSVG = `<div class="hop"><svg viewBox="0 0 120 96">
+  <g class="skin"><rect x="34" y="66" width="9" height="28" rx="4.5"/><rect x="48" y="68" width="9" height="28" rx="4.5"/><rect x="68" y="68" width="9" height="28" rx="4.5"/><rect x="81" y="66" width="9" height="28" rx="4.5"/></g>
+  <g class="fluff"><g class="wool"><circle cx="17" cy="46" r="9"/><circle cx="60" cy="46" r="28"/><circle cx="35" cy="49" r="19"/><circle cx="83" cy="52" r="18"/><circle cx="43" cy="31" r="17"/><circle cx="64" cy="25" r="17"/><circle cx="80" cy="35" r="15"/><circle cx="45" cy="62" r="17"/><circle cx="67" cy="64" r="17"/></g>
+  <path class="curl" d="M30 45a7 7 0 1 1 9 7M50 30a7 7 0 1 1 9 7M48 60a7 7 0 1 1 9 7M66 50a7 7 0 1 1 9 7"/></g>
+  <g class="skin"><ellipse cx="82" cy="39" rx="9" ry="5" transform="rotate(20 82 39)"/><ellipse cx="114" cy="39" rx="9" ry="5" transform="rotate(-20 114 39)"/><rect x="84" y="24" width="28" height="38" rx="14"/></g>
+  <g class="wool"><circle cx="90" cy="25" r="8"/><circle cx="99" cy="21" r="9"/><circle cx="107" cy="26" r="7"/></g>
+  <g class="lid"><circle cx="92" cy="41" r="4.6" fill="#fff"/><circle cx="104" cy="41" r="4.6" fill="#fff"/><g class="pupil" fill="#160d1f"><circle cx="92" cy="41" r="2.5"/><circle cx="104" cy="41" r="2.5"/></g></g>
+  <path d="M94 52q4 4 8 0" fill="none" stroke="#ff9d9d" stroke-width="2.4" stroke-linecap="round"/>
+</svg></div>`;
+
+let step, herd, next, round = 0;
+
+const place = (el, [x, y]) => {
+  el.style.left = x + '%'; el.style.bottom = y + '%';
+  el.style.zIndex = Math.round(100 - y);
+};
+const glide = (el, to, ms, easing = 'linear') => {
+  const { left, bottom } = getComputedStyle(el);
+  el.getAnimations().forEach(a => a.cancel());
+  place(el, to);
+  if (calm) return Promise.resolve();
+  return el.animate([{ left, bottom }, { left: to[0] + '%', bottom: to[1] + '%' }], { duration: ms, easing }).finished.catch(() => {});
+};
+function hop(el, h = .5, ms = 520, tilt = 0) {
+  if (calm) return;
+  const up = -el.offsetWidth * h;
+  el.firstChild.animate([
+    { transform: 'scale(1)', easing: 'ease-out' },
+    { transform: 'scale(1.1,.82)', offset: .14, easing: 'cubic-bezier(.2,.7,.4,1)' },
+    { transform: `translateY(${up}px) rotate(${-tilt}deg) scale(.95,1.07)`, offset: .48, easing: 'cubic-bezier(.6,0,.8,.4)' },
+    { transform: `translateY(0) rotate(${tilt / 2}deg) scale(1)`, offset: .82, easing: 'ease-out' },
+    { transform: 'scale(1.14,.8)', offset: .9 },
+    { transform: 'scale(1)' },
+  ], { duration: ms });
+}
+function puff(x, y, n, spread, colors = ['#fff6e6']) {
+  if (calm) return;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i'), s = 6 + Math.random() * 14;
+    const a = Math.random() * Math.PI * 2, d = spread * (.35 + Math.random() * .65);
+    p.className = 'puff';
+    p.style.cssText = `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;background:${colors[i % colors.length]}`;
+    document.body.append(p);
+    const dx = Math.cos(a) * d, dy = Math.sin(a) * d - spread * .3;
+    p.animate([
+      { transform: 'scale(.3)', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' },
+      { transform: `translate(${dx}px,${dy}px)`, opacity: 1, offset: .4, easing: 'ease-in' },
+      { transform: `translate(${dx * 1.15}px,${dy + spread * .9}px) scale(.5)`, opacity: 0 },
+    ], { duration: 900 + Math.random() * 700 }).onfinish = () => p.remove();
+  }
+}
+const feet = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.bottom]; };
+
+function addSheep(i) {
+  const el = document.createElement('div');
+  el.className = 'sheep' + (i === TOTAL - 1 ? ' red' : '');
+  el.innerHTML = sheepSVG;
+  el.querySelectorAll('.fluff,.lid').forEach(n => n.style.animationDelay = -Math.random() * 5 + 's');
+  place(el, [-25, START[1]]);
+  field.append(el);
+  glide(el, START, 550, 'ease-out');
+  hop(el, .16, 480);
+  return el;
+}
+
+function paint(n) {
+  const [sky, ink, digit, hill, back, stars] = SCENES[n];
+  Object.entries({ sky, ink, digit, hill, back, stars }).forEach(([k, v]) => root.style.setProperty('--' + k, v));
+  root.style.setProperty('--p', n);
+  document.querySelector('meta[name=theme-color]').content = sky;
+}
+function say([title, line]) {
+  $('title').textContent = title; $('line').textContent = line;
+  if (calm) return;
+  $('live').classList.remove('swap'); void $('live').offsetWidth; $('live').classList.add('swap');
+}
+
+function reset() {
+  round++;
+  step = 0; herd = [];
+  field.querySelectorAll('.sheep').forEach(s => s.remove());
+  stage.classList.remove('done');
+  $('count').hidden = false; $('share').hidden = $('again').hidden = $('from').hidden = true;
+  paint(0); say(INTRO);
+  next = addSheep(0);
+}
+
+async function countOne() {
+  const el = next, i = step++, mine = round;
+  herd.push(el);
+  const last = step === TOTAL;
+  next = last ? null : addSheep(step);
+  if (navigator.vibrate) navigator.vibrate(12);
+  if (!last) { say(COUNTS[i]); paint(step); }
+  hop(el, last ? 1.35 : .95, last ? 1050 : 820, 14);
+  await glide(el, LANDED[i], last ? 860 : 670);
+  if (mine !== round) return;
+  puff(...feet(el), 7, 46);
+  if (last) finale();
+}
+
+function finale() {
+  paint(TOTAL); say(FINALE);
+  stage.classList.add('done');
+  $('count').hidden = true; $('share').hidden = $('again').hidden = false;
+  $('from').hidden = !$('from').textContent;
+  herd.forEach((el, i) => {
+    glide(el, PARADE[i], 900, 'ease-in-out');
+    hop(el, .3, 900);
+  });
+  const mine = round, r = $('year').getBoundingClientRect();
+  setTimeout(() => {
+    if (mine !== round) return;
+    puff(r.left + r.width / 2, r.top + r.height / 2, 46, Math.min(innerWidth, 900) * .55, ['#fff6e6', '#ff4b33', '#ffe07a', '#1b7a50']);
+    herd.forEach((el, i) => setTimeout(() => hop(el, .55), i * 70));
+  }, 950);
+}
+
+stage.addEventListener('click', e => {
+  if (e.target.closest('#share, #again')) return;
+  if (step < TOTAL) return countOne();
+  if (!stage.classList.contains('done')) return;
+  // 새해가 뜬 뒤: 누른 곳 가까이에 있는 양이 폴짝
+  puff(e.clientX, e.clientY, 12, 90, ['#fff6e6', '#ff4b33', '#ffe07a']);
+  const dist = el => { const [x, y] = feet(el); return Math.hypot(x - e.clientX, y - 40 - e.clientY); };
+  const [a, b] = [...herd].sort((p, q) => dist(p) - dist(q));
+  hop(a, .8, 620, 10); setTimeout(() => hop(b, .4), 120);
+});
+$('again').addEventListener('click', () => { reset(); $('count').focus({ preventScroll: true }); });
+
+// 받은 사람 이름이 다음 사람에게 넘어가지 않게, 이름을 뗀 주소를 공유
+$('share').addEventListener('click', async () => {
+  const url = location.href.split(/[?#]/)[0];
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, text: '양 세다 보면 새해가 떠요 🐑', url }); return; }
+    catch (err) { if (err.name === 'AbortError') return; }
+  }
+  let ok = true;
+  try { await navigator.clipboard.writeText(url); } catch { ok = false; }
+  $('share').textContent = ok ? '링크를 복사했어요' : '주소창의 링크를 복사해 주세요';
+  setTimeout(() => $('share').textContent = '친구에게 보내기', 2200);
+});
+
+// 눈동자가 손끝을 따라오고, 숫자가 살짝 기운다
+let raf = 0;
+stage.addEventListener('pointermove', e => {
+  if (calm || raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    field.querySelectorAll('.sheep').forEach(s => {
+      const r = s.getBoundingClientRect();
+      const a = Math.atan2(e.clientY - (r.top + r.height * .42), e.clientX - (r.left + r.width * .82));
+      s.querySelector('.pupil').setAttribute('transform', `translate(${Math.cos(a) * 2} ${Math.sin(a) * 2})`);
+    });
+    $('year').style.setProperty('--px', (e.clientX / innerWidth - .5) * -16 + 'px');
+  });
+});
+
+// ?to=지민&from=수아 로 이름 넣기
+const q = new URLSearchParams(location.search);
+const name = k => (q.get(k) || '').trim().slice(0, 14);
+if (name('to')) $('to').textContent = 'To. ' + name('to');
+if (name('from')) $('from').textContent = 'From. ' + name('from');
+
+for (let i = 0; i < 38; i++) {
+  const s = document.createElement('i'), d = 1.5 + Math.random() * 2.5;
+  s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${d}px;height:${d}px;animation-delay:${-Math.random() * 4}s`;
+  $('stars').append(s);
+}
+reset();
+</script>
+</body>
+</html>
