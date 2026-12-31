@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>착한도비에게 양말이 도착했어요</title>
+<meta name="description" content="말의 해가 가고 양의 해가 와요. 둘을 붙이면?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="착한도비에게 양말이 도착했어요">
+<meta property="og:description" content="말의 해가 가고 양의 해가 와요. 둘을 붙이면?">
+<meta name="theme-color" content="#2447e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧦%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #2447e8; --ink: #fff6df; --btn: #fff6df; --btn-ink: #1b1d3a;
+    --vh: 1vh;
+    --display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @supports (height: 1svh) { :root { --vh: 1svh; } }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font: 500 1rem/1.5 var(--body); color: var(--ink); word-break: keep-all; }
+  .stage {
+    --w: min(46vw, calc(34 * var(--vh)));
+    position: relative; height: calc(100 * var(--vh)); overflow: hidden; background: var(--bg);
+    transition: background-color .5s; cursor: pointer; touch-action: none;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .stage.free { cursor: default; }
+
+  .copy {
+    position: relative; z-index: 4; text-align: center; pointer-events: none;
+    padding: calc(env(safe-area-inset-top) + clamp(12px, calc(5.5 * var(--vh)), 60px)) 20px 0;
+  }
+  h1 {
+    font: 400 clamp(1.7rem, min(9.6vw, calc(7.4 * var(--vh))), 4.6rem)/1.15 var(--display);
+    white-space: pre-line; text-wrap: balance;
+  }
+  .line { margin-top: .5em; font-size: clamp(1rem, min(4.4vw, calc(2.8 * var(--vh))), 1.35rem); white-space: pre-line; }
+  .note { margin-top: .3em; font-size: .875rem; }
+  .in { animation: in .45s cubic-bezier(.2, .9, .3, 1.2); }
+  @keyframes in { from { opacity: 0; transform: translateY(16px); } }
+
+  /* 빨랫줄 */
+  .rope { position: absolute; z-index: 1; left: 0; top: calc(38 * var(--vh)); width: 100%; height: 24px; transition: transform .7s cubic-bezier(.6, 0, .9, .5); }
+  .rope path { fill: none; stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .hang {
+    position: absolute; z-index: 2; left: 50%; top: calc(38 * var(--vh) + 6px); width: var(--w); margin-left: calc(var(--w) / -2);
+    transition: transform .8s cubic-bezier(.3, 1.35, .5, 1);
+  }
+  .swing { transform-origin: 50% 0; }
+  .peg { position: absolute; z-index: 2; left: 50%; top: -10px; width: 12px; height: 36px; margin-left: -6px; border-radius: 4px; background: #e9a55c; box-shadow: inset 0 -20px 0 #c97f3a; }
+  .glyph { display: block; text-align: center; font: 400 var(--w)/1 var(--display); padding-top: 14px; color: #ffd23e; }
+  .hang svg { display: none; width: 100%; padding-top: 14px; overflow: visible; transform: translateX(12.5%); }
+  #yang { transform: translateX(-120vw); }
+  #yang .glyph { color: #fff; }
+  [data-step="1"] #yang, [data-step="2"] #yang { transform: translateX(-52%); }
+  [data-step="1"] #mal, [data-step="2"] #mal { transform: translateX(52%); }
+  [data-step="1"] #mal .glyph { color: #2447e8; }
+  [data-step="2"] .glyph, .free .glyph { display: none; }
+  [data-step="2"] .hang svg, .free .hang svg { display: block; }
+  .free #yang { transform: translate(-52%, 120vh) rotate(-50deg); transition: transform .7s cubic-bezier(.6, 0, .9, .5); }
+  .free #mal { transform: translate(52%, 120vh) rotate(40deg); transition: transform .7s cubic-bezier(.6, 0, .9, .5); }
+  .free .rope { transform: translateY(-80vh); }
+
+  /* 양말 비 */
+  .pile { position: absolute; inset: 0; z-index: 2; }
+  .sock { position: absolute; left: 0; top: 0; cursor: grab; touch-action: none; will-change: transform; }
+  .sock svg { display: block; width: 100%; overflow: visible; }
+
+  .card {
+    position: relative; z-index: 3; width: min(340px, calc(100vw - 40px)); margin: clamp(10px, calc(2.6 * var(--vh)), 28px) auto 0;
+    padding: 14px 18px 16px; text-align: center; background: #fff; color: #1b1d3a; border-radius: 16px; pointer-events: none;
+  }
+  .card b { display: block; font: 400 1.6rem/1.25 var(--display); }
+  .card p { text-wrap: balance; }
+  .pop { animation: pop .5s cubic-bezier(.2, 1.6, .4, 1); }
+  @keyframes pop { from { transform: scale(.8) rotate(-4deg); } }
+
+  .actions {
+    position: absolute; z-index: 5; inset: auto 0 0; display: flex; justify-content: center; gap: 10px;
+    padding: 0 16px calc(env(safe-area-inset-bottom) + clamp(10px, calc(2.6 * var(--vh)), 26px));
+  }
+  button {
+    font: 600 1.05rem/1 var(--body); min-height: 48px; padding: 0 22px; border-radius: 12px; white-space: nowrap; cursor: pointer;
+    border: 2px solid var(--btn); background: var(--btn); color: var(--btn-ink); transition: transform .12s;
+  }
+  button.sub { background: var(--bg); color: var(--btn); }
+  button:active { transform: scale(.95); }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  @media (max-height: 480px) {
+    .rope { top: calc(33 * var(--vh)); } .hang { top: calc(33 * var(--vh) + 6px); }
+    .copy { padding-top: 10px; } .line { margin-top: .2em; } .note { margin-top: 0; }
+    .card { padding: 8px 16px 10px; margin-top: 8px; } .card b { font-size: 1.25rem; }
+    button { min-height: 42px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition-duration: .01s !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="shape"><path d="M26 6V66C26 94 42 112 64 112H82C96 112 101 101 99 92C97 83 88 79 80 77C72 75 68 70 68 62V6Z"/></clipPath>
+</svg>
+<main class="stage" id="stage" data-step="0">
+  <div class="copy">
+    <div id="live" aria-live="polite">
+      <h1 id="title"></h1>
+      <p class="line" id="line"></p>
+      <p class="note" id="note" hidden></p>
+    </div>
+    <noscript><h1>도비는 자유예요!</h1><p class="line">착한도비 여러분, 새해 복 많이 받으세요.</p></noscript>
+  </div>
+  <div class="card" id="card" aria-live="polite" hidden><b id="fName"></b><p id="fText"></p></div>
+
+  <svg class="rope" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q50 16 100 1"/></svg>
+  <div class="hang" id="mal" aria-hidden="true"><div class="swing"><i class="peg"></i><span class="glyph">말</span></div></div>
+  <div class="hang" id="yang" aria-hidden="true"><div class="swing"><i class="peg"></i><span class="glyph">양</span></div></div>
+  <div class="pile" id="pile" aria-hidden="true" hidden></div>
+
+  <div class="actions">
+    <button id="go" type="button"></button>
+    <button id="share" type="button" class="sub" hidden>결과 공유하기</button>
+  </div>
+</main>
+
+<script>
+/* ───── 문구는 여기만 고치면 돼요 ───── */
+const STEPS = [
+  { title: '착한도비 여러분,\n2026년은 말의 해였죠', line: '쉬지 않고 달리느라 고생했어요.', btn: '그럼 내년은?', bg: '#2447e8', ink: '#fff6df', btnInk: '#1b1d3a' },
+  { title: '2027년은\n양의 해예요', line: '이번엔 좀 폭신하게 가요.', btn: '둘을 붙이면?', bg: '#ff8552', ink: '#1b1d3a', btnInk: '#fff6df' },
+  { title: '양말이네요', line: '잠깐, 도비한테 양말을 주면\n어떻게 되더라?', btn: '양말 주기', bg: '#ffb8d6', ink: '#1b1d3a', btnInk: '#fff6df' },
+  { title: '도비는 자유예요!', line: '착한도비 여러분, 새해 복 많이 받으세요.', note: '* 자유 유효기간: 1월 4일 월요일 출근 전까지', btn: '양말 뽑기', bg: '#ffd23e', ink: '#1b1d3a', btnInk: '#fff6df' },
+];
+const FORTUNES = [
+  ['칼퇴 양말', '6시 정각, 발이 먼저 문을 나서요.'],
+  ['회의 실종 양말', '한 시간짜리 회의가 메일 한 통으로 끝나요.'],
+  ['연차 양말', '연차를 써도 아무도 이유를 안 물어요.'],
+  ['점메추 양말', '점심 메뉴가 3초 만에 정해져요.'],
+  ['진짜최종 양말', '‘최종_진짜최종_v3’ 파일이 더는 안 생겨요.'],
+  ['좋은 소식 양말', '“잠깐 얘기 좀 할까요?”가 좋은 소식이에요.'],
+  ['고요한 주말 양말', '주말 내내 업무 메신저가 조용해요.'],
+  ['엘리베이터 양말', '누르기도 전에 1층에서 기다리고 있어요.'],
+  ['전부 정상 양말', '건강검진 결과가 전부 정상이에요.'],
+  ['월급날 양말', '월급은 천천히 나가고 빨리 들어와요.'],
+  ['짝꿍 양말', '세탁기가 삼킨 양말 한 짝이 돌아와요.'],
+  ['착한 사람 양말', '착하게 산 게 드디어 복으로 돌아와요.'],
+];
+/* ─────────────────────────────── */
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement, stage = $('stage'), pile = $('pile');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 양말: [바탕, 무늬, 뒤꿈치·앞코]
+const COLORS = [
+  ['#2447e8', '#8fb0ff', '#fff6df'], ['#f2442e', '#ffd9c9', '#1b1d3a'], ['#12936a', '#a8efcf', '#fff6df'],
+  ['#fff6df', '#f2442e', '#2447e8'], ['#ff8fbf', '#fff', '#c81e6a'], ['#1b1d3a', '#ffb8d6', '#ff8552'],
+];
+const PATTERNS = [
+  c => `<g fill="${c}"><path d="M0 28h120v8H0zM0 46h120v8H0zM0 64h120v8H0zM0 82h120v8H0zM0 100h120v6H0z"/></g>`,
+  c => `<g fill="${c}">${[[36, 30], [56, 40], [36, 54], [56, 68], [40, 78], [62, 92], [80, 98], [48, 100]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>`,
+  c => `<g fill="${c}"><path d="M47 22 60 42 47 62 34 42zM52 66 66 84 54 102 38 84z"/></g>`,
+  c => `<path d="M20 40l9-8 9 8 9-8 9 8 9-8 9 8M20 58l9-8 9 8 9-8 9 8 9-8 9 8M24 78l9-8 9 8 9-8 9 8 9-8 9 8 9 8" fill="none" stroke="${c}" stroke-width="5"/>`,
+];
+function sockSVG(i, letter) {
+  const [base, pat, tip] = COLORS[i % COLORS.length];
+  const mid = letter
+    ? `<text x="47" y="62" text-anchor="middle" font-size="36" font-family="Black Han Sans, sans-serif" fill="${tip}">${letter}</text>`
+    : PATTERNS[i % PATTERNS.length](pat);
+  const eyes = letter ? '' : `<g fill="#fff"><circle cx="39" cy="42" r="8"/><circle cx="56" cy="42" r="8"/></g><g class="pupil" fill="#1b1d3a"><circle cx="39" cy="42" r="4"/><circle cx="56" cy="42" r="4"/></g>`;
+  return `<svg viewBox="0 0 120 120"><g transform="translate(-2 0)"><g clip-path="url(#shape)"><path fill="${base}" d="M0 0h120v120H0z"/>${mid}<circle cx="30" cy="104" r="19" fill="${tip}"/><circle cx="101" cy="96" r="17" fill="${tip}"/></g><rect x="22" y="2" width="50" height="17" rx="6" fill="${tip}"/></g>${eyes}</svg>`;
+}
+$('yang').firstChild.insertAdjacentHTML('beforeend', sockSVG(3, '양'));
+$('mal').firstChild.insertAdjacentHTML('beforeend', sockSVG(0, '말'));
+
+let step = -1, lastFortune = null;
+
+function show(n) {
+  step = n;
+  const s = STEPS[n];
+  $('title').textContent = s.title; $('line').textContent = s.line;
+  $('note').textContent = s.note || ''; $('note').hidden = !s.note;
+  $('go').textContent = s.btn;
+  root.style.setProperty('--bg', s.bg); root.style.setProperty('--ink', s.ink);
+  root.style.setProperty('--btn', s.ink); root.style.setProperty('--btn-ink', s.btnInk);
+  document.querySelector('meta[name=theme-color]').content = s.bg;
+  stage.dataset.step = n;
+  replay($('live'), 'in');
+  if (n < 3) { swing($('mal'), 14); swing($('yang'), -18); }
+  else free();
+}
+function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function swing(el, deg) {
+  if (calm) return;
+  el.firstChild.animate([1, -.75, .5, -.3, .15, 0].map(k => ({ transform: `rotate(${deg * k}deg)`, easing: 'ease-in-out' })), { duration: 1900 });
+}
+
+/* ── 양말 더미: 원으로 단순화한 물리 ── */
+let socks = [], W, H, R, floor, grab = null, running = false;
+function measure() {
+  W = stage.clientWidth; H = stage.clientHeight;
+  R = Math.max(27, Math.min(46, Math.min(W * .092, H * .06)));
+  floor = $('go').getBoundingClientRect().top - 10;
+  socks.forEach(s => { s.r = R; s.el.style.width = R * 2.3 + 'px'; });
+}
+function free() {
+  stage.classList.add('free');
+  pile.hidden = $('card').hidden = $('share').hidden = false;
+  $('fName').textContent = '양말을 하나 골라보세요';
+  $('fText').textContent = '새해 운세가 들어 있어요.';
+  measure();
+  const n = Math.max(10, Math.min(24, Math.round(W * H / 26000)));
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('div');
+    el.className = 'sock'; el.innerHTML = sockSVG(i);
+    pile.append(el);
+    const s = { el, x: R + Math.random() * (W - 2 * R), y: -R - i * R * 1.5, vx: (Math.random() - .5) * 5, vy: 0, a: Math.random() * 6, va: (Math.random() - .5) * .15 };
+    el.addEventListener('pointerdown', e => {
+      grab = { s, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+      el.setPointerCapture(e.pointerId);
+    });
+    socks.push(s);
+  }
+  measure();
+  if (calm) { for (let i = 0; i < 700; i++) tick(); draw(); }
+  else { running = true; last = performance.now(); requestAnimationFrame(loop); }
+}
+function tick() {
+  for (const s of socks) {
+    if (grab && grab.s === s && grab.moved) {
+      s.vx = (grab.x - s.x) * .35; s.vy = (grab.y - s.y) * .35;
+    } else { s.vy += .42; s.vx *= .995; }
+    s.x += s.vx; s.y += s.vy; s.a += s.va; s.va *= .985;
+  }
+  for (let k = 0; k < 4; k++) {
+    for (let i = 0; i < socks.length; i++) for (let j = i + 1; j < socks.length; j++) {
+      const a = socks[i], b = socks[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d;
+      if (o <= 0) continue;
+      const nx = dx / d, ny = dy / d;
+      a.x -= nx * o * .5; a.y -= ny * o * .5; b.x += nx * o * .5; b.y += ny * o * .5;
+      const v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+      if (v < 0) {
+        const p = v * .62;
+        a.vx += p * nx; a.vy += p * ny; b.vx -= p * nx; b.vy -= p * ny;
+        const t = ((b.vx - a.vx) * -ny + (b.vy - a.vy) * nx) * .004; a.va += t; b.va += t;
+      }
+    }
+    for (const s of socks) {
+      if (s.x < s.r) { s.x = s.r; s.vx = Math.abs(s.vx) * .5; }
+      if (s.x > W - s.r) { s.x = W - s.r; s.vx = -Math.abs(s.vx) * .5; }
+      if (s.y > floor - s.r) {
+        s.y = floor - s.r;
+        s.vy = s.vy > 2 ? -s.vy * .38 : 0;
+        s.vx *= .97; s.va += (s.vx / s.r - s.va) * .15;
+      }
+    }
+  }
+}
+function draw() {
+  for (const s of socks) s.el.style.transform = `translate(${s.x - s.r * 1.15}px,${s.y - s.r * 1.15}px) rotate(${s.a}rad)`;
+}
+let last = 0, acc = 0;
+function loop(now) {
+  if (!running) return;
+  acc += Math.min(50, now - last); last = now;
+  while (acc >= 16) { tick(); acc -= 16; }
+  draw(); requestAnimationFrame(loop);
+}
+function look(x, y) {
+  for (const s of socks) {
+    const t = Math.atan2(y - s.y, x - s.x) - s.a;
+    s.el.querySelector('.pupil').setAttribute('transform', `translate(${Math.cos(t) * 3.5} ${Math.sin(t) * 3.5})`);
+  }
+}
+
+let deck = [];
+function pick(s) {
+  if (!deck.length) {
+    deck = FORTUNES.map(f => [Math.random(), f]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+    if (deck.at(-1) === lastFortune) deck.reverse(); // 연달아 같은 운세 방지
+  }
+  lastFortune = deck.pop();
+  $('fName').textContent = lastFortune[0]; $('fText').textContent = lastFortune[1];
+  $('go').textContent = '한 번 더 뽑기';
+  replay($('card'), 'pop');
+  if (navigator.vibrate) navigator.vibrate(12);
+  if (calm) return;
+  s.vy = -Math.min(17, Math.sqrt(H) * .55); s.vx += (Math.random() - .5) * 6; s.va = (Math.random() < .5 ? -1 : 1) * .3;
+}
+
+stage.addEventListener('pointermove', e => {
+  if (grab && grab.id === e.pointerId) {
+    if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) > 8) grab.moved = true;
+    if (grab.moved) { grab.x = e.clientX; grab.y = Math.min(e.clientY, floor - R); }
+  }
+  if (socks.length && !calm) look(e.clientX, e.clientY);
+});
+addEventListener('pointerup', e => {
+  if (!grab || grab.id !== e.pointerId) return;
+  const g = grab; grab = null;
+  if (!g.moved) pick(g.s);
+});
+addEventListener('pointercancel', () => { grab = null; });
+
+let changed = 0;
+stage.addEventListener('click', e => {
+  if (e.target.closest('#share')) return;
+  // 연타로 농담을 건너뛰지 않게 잠깐 숨 고르기
+  if (step < 3) { if (performance.now() - changed > 450) { changed = performance.now(); show(step + 1); } return; }
+  if (e.target.closest('#go') && performance.now() - changed > 450) pick(socks[Math.floor(Math.random() * socks.length)]);
+});
+
+$('share').addEventListener('click', async () => {
+  const url = location.href.split(/[?#]/)[0];
+  const text = lastFortune ? `내 새해 양말은 ‘${lastFortune[0]}’ 🧦 ${lastFortune[1]}` : '착한도비에게 양말이 도착했어요 🧦';
+  if (navigator.share) {
+    try { await navigator.share({ text, url }); return; }
+    catch (err) { if (err.name === 'AbortError') return; }
+  }
+  let ok = true;
+  try { await navigator.clipboard.writeText(text + '\n' + url); } catch { ok = false; }
+  $('share').textContent = ok ? '복사했어요' : '복사하지 못했어요';
+  setTimeout(() => $('share').textContent = '결과 공유하기', 2000);
+});
+addEventListener('resize', () => {
+  if (!socks.length) return;
+  measure();
+  if (calm) { for (let i = 0; i < 300; i++) tick(); draw(); }
+});
+show(0);
+</script>
+</body>
+</html>
